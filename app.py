@@ -4,7 +4,7 @@ from pydantic import BaseModel
 class Tarefa(BaseModel):
     nome_tarefa: str
     descricao_tarefa: str
-    concluída: bool = false
+    concluída: bool = False
 
 app = FastAPI()
 
@@ -53,7 +53,7 @@ def deletar_tarefa(nome_tarefa: str):
              if tarefa.nome_tarefa == nome_tarefa:
                   
                   tarefas.remove(tarefa)
-                  
+
                   return {"message": "Tarefa deletada com sucesso!"}
 
         return {"message": "Tarefa não encontrada!"}
